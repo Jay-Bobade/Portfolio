@@ -2,8 +2,9 @@ export interface FeaturedProject {
   id: string;
   title: string;
   category: "Data Analytics" | "Generative AI" | "Web & Real-Time" | "IoT & PBL";
-  summary: string;
-  highlights: string[];
+  problem: string;
+  approach: string;
+  outcome: string;
   stack: string[];
   repoName?: string;
   githubUrl?: string;
@@ -64,13 +65,12 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     title: "Ecommerce-sales-dashboard",
     category: "Data Analytics",
     badge: "Live on Streamlit",
-    summary:
-      "Interactive sales, logistics, and review analytics dashboard built on 7 linked Olist relational tables in DuckDB SQL, with dynamic multi-filtering and custom CSV upload support.",
-    highlights: [
-      "96,203 delivered orders and 13.18M BRL revenue modeled in DuckDB SQL",
-      "Found late deliveries cut avg reviews from 4.30 to 2.57 stars (52.9% bad reviews)",
-      "Includes parameterized filters, seller/freight tracking, CSV export, and custom CSV column mapper",
-    ],
+    problem:
+      "Raw Olist e-commerce records span 7 disconnected CSV tables (orders, items, products, translations, payments, reviews, customers), making multi-table revenue and late-delivery root-cause analysis error-prone.",
+    approach:
+      "Modeled DuckDB SQL fact tables (item_facts, order_facts) with parameterized filters (date, state, category, payment), ZSTD Parquet startup (6.87 MB), seller/freight views, and a custom CSV column mapper.",
+    outcome:
+      "Analyzed 96,203 delivered orders (13.18M BRL revenue); showed late deliveries drop average reviews from 4.30 to 2.57 stars (52.9% bad reviews vs. 9.1%) and freight varies from 13.9% (SP) to 26.2% (MA).",
     stack: ["Python", "DuckDB SQL", "Streamlit", "Plotly", "Pandas", "Parquet"],
     repoName: "Ecommerce-sales-dashboard",
     githubUrl: "https://github.com/Jay-Bobade/Ecommerce-sales-dashboard",
@@ -81,12 +81,12 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     title: "Smart Email Generator",
     category: "Generative AI",
     badge: "Live on Vercel",
-    summary:
-      "Prompt-driven email drafting assistant using Google Gemini API to generate structured outreach, follow-up, and professional email drafts quickly.",
-    highlights: [
-      "Converts short prompt instructions into tone-appropriate professional emails",
-      "Deployed live with interactive web interface and GitHub source",
-    ],
+    problem:
+      "Drafting tailored outreach, follow-up, and professional emails repeatedly from scratch slows down everyday communication workflows.",
+    approach:
+      "Integrated the Google Gemini API with structured prompt inputs, input validation, and formatted draft rendering in a web interface.",
+    outcome:
+      "Deployed live on Vercel with public GitHub source so users can generate context-aware email drafts from short prompts.",
     stack: ["Python", "TypeScript", "Google Gemini API", "Streamlit"],
     repoName: "Smart-Mail-Generator",
     githubUrl: "https://github.com/Jay-Bobade/Smart-Mail-Generator",
@@ -96,12 +96,12 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     id: "project-discuss-app",
     title: "Real-Time Discussion & Chat App",
     category: "Web & Real-Time",
-    summary:
-      "Bidirectional web discussion and chat application built for instant room messaging and real-time event updates.",
-    highlights: [
-      "Implemented WebSocket message broadcasting with Node.js and Socket.io",
-      "Designed responsive chat interface in HTML, CSS, and JavaScript",
-    ],
+    problem:
+      "Standard request-response web forms introduce noticeable lag during active group discussions.",
+    approach:
+      "Implemented bidirectional WebSocket event channels with Node.js and Socket.io paired with an HTML, CSS, and JavaScript chat UI.",
+    outcome:
+      "Enabled instant room messaging and real-time client updates, with source published on GitHub.",
     stack: ["Node.js", "Socket.io", "HTML", "CSS", "JavaScript"],
     repoName: "Project-Discuss-Application",
     githubUrl: "https://github.com/Jay-Bobade/Project-Discuss-Application",
@@ -110,12 +110,12 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     id: "ai-study-assistant",
     title: "AI Study Assistant Chatbot",
     category: "Generative AI",
-    summary:
-      "Academic Q&A web assistant powered by Google Gemini API with an interactive quiz mode and browser localStorage history.",
-    highlights: [
-      "Supports interactive study Q&A and quick self-quiz generation",
-      "Persists conversation state locally using browser localStorage",
-    ],
+    problem:
+      "Students switching between static reading notes and separate quiz tools lose study history between sessions.",
+    approach:
+      "Connected the Google Gemini API with an interactive quiz toggle and browser localStorage conversation persistence.",
+    outcome:
+      "Provided structured academic Q&A and instant self-testing inside a single lightweight web interface.",
     stack: ["Python", "Google Gemini API", "HTML", "CSS", "JavaScript"],
   },
   {
@@ -123,18 +123,24 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     title: "Smart Irrigation System",
     category: "IoT & PBL",
     badge: "2nd Rank (PBL)",
-    summary:
-      "Project-Based Learning automated irrigation prototype that earned 2nd rank in evaluation.",
-    highlights: ["Awarded 2nd Rank in college Project-Based Learning showcase"],
+    problem:
+      "Manual watering schedules waste water when soil moisture levels vary across conditions.",
+    approach:
+      "Built an automated sensor-driven Project-Based Learning irrigation prototype for college evaluation.",
+    outcome:
+      "Awarded 2nd Rank in the Project-Based Learning showcase.",
     stack: ["IoT", "Embedded Sensors", "Automation"],
   },
   {
     id: "smart-parking-gate",
     title: "Smart Parking Gate System",
     category: "IoT & PBL",
-    summary:
-      "IoT-based automated parking gate prototype with live open/closed status display.",
-    highlights: ["Tracks gate state and displays live open/closed occupancy status"],
+    problem:
+      "Drivers entering small lots lack instant visibility into whether a gate or bay is open or closed.",
+    approach:
+      "Built an IoT automated parking gate prototype with an integrated status display.",
+    outcome:
+      "Delivered clear real-time open and closed gate signaling for small-lot automation.",
     stack: ["IoT", "Status Display"],
   },
 ];

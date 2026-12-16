@@ -1,4 +1,6 @@
-import { ArrowUpRight, Terminal } from "lucide-react";
+"use client";
+
+import { ArrowUpRight, Command, Terminal } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 
 const NAV_LINKS = [
@@ -33,11 +35,37 @@ export function Navbar() {
               {item.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("jay-open-terminal"))}
+            aria-label="Open interactive terminal"
+            title="Open terminal (`)"
+            className="ml-1 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 font-mono-num text-xs font-medium text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+          >
+            <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden md:inline">Terminal</span>
+            <kbd className="rounded border border-[var(--color-border)] px-1 py-0.5 text-[10px] text-[var(--color-text-dim)]">
+              `
+            </kbd>
+          </button>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("jay-open-cmd"))}
+            aria-label="Open quick command menu"
+            title="Quick menu (Ctrl+K or Cmd+K)"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 font-mono-num text-xs font-medium text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+          >
+            <Command className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden md:inline">Menu</span>
+            <kbd className="rounded border border-[var(--color-border)] px-1 py-0.5 text-[10px] text-[var(--color-text-dim)]">
+              ⌘K
+            </kbd>
+          </button>
           <a
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="ml-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-xs font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] sm:text-sm"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-xs font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] sm:text-sm"
           >
             <span>GitHub</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

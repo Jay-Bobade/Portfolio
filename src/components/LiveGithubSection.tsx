@@ -40,8 +40,15 @@ export function LiveGithubSection({ initialSync, githubUrl }: LiveGithubSectionP
         void refreshNow();
       }
     }
+    function handleSyncEvent() {
+      void refreshNow();
+    }
     document.addEventListener("visibilitychange", handleVisibility);
-    return () => document.removeEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("jay-sync-github", handleSyncEvent);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("jay-sync-github", handleSyncEvent);
+    };
   }, [refreshNow]);
 
   return (

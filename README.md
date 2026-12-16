@@ -3,8 +3,10 @@
 Next.js (App Router), TypeScript, and Tailwind CSS portfolio built for [Jay Bobade](https://github.com/Jay-Bobade).
 
 ## Features
-- **Live GitHub Sync (`/api/github` & `force-dynamic` SSR):** Automatically fetches public repositories from `https://api.github.com/users/Jay-Bobade/repos` so new repositories and pushes appear immediately without editing code.
-- **Featured Builds:** Highlights `Ecommerce-sales-dashboard` (live on Streamlit Cloud), `Smart-Mail-Generator` (live on Vercel), `Project-Discuss-Application`, and verified academic/AI builds.
+- **Command Menu (`Ctrl+K` / `Cmd+K`):** Quick search across sections, actions (`Sync GitHub Now`, `Copy Email`, `Open Terminal`), and external links.
+- **Interactive Terminal (`` ` ``):** Keyboard-accessible terminal modal with `whoami`, `projects`, `skills`, `experience`, `certs`, live `github` repository lookup, and `contact`.
+- **Engineering Case Studies:** Structured `Problem` / `Approach` / `Outcome` cards covering `Ecommerce-sales-dashboard` (live on Streamlit Cloud), `Smart-Mail-Generator` (live on Vercel), `Project-Discuss-Application`, and verified academic/AI builds.
+- **Live GitHub Sync (`/api/github` & `force-dynamic` SSR):** Automatically fetches public repositories from `https://api.github.com/users/Jay-Bobade/repos` so new repositories and pushes appear without editing code.
 - **Verified Experience & Credentials:** Bud Ecosystem AI Agent Orchestration internship, LearnFlu internship, filterable skill groups, and 6 verified certifications.
 
 ## Local Development
@@ -15,3 +17,6 @@ pnpm dev
 ```
 
 Open `http://localhost:3000`.
+
+## Credits
+Interactive shell patterns (`Cmd+K` command menu, backtick terminal, ambient hero canvas, and structured `Problem` / `Approach` / `Outcome` project cards) were adapted from [achyuthkp27/Portfolio](https://github.com/achyuthkp27/Portfolio) (MIT License).

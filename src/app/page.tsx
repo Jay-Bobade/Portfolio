@@ -8,7 +8,9 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
+import { AmbientGridCanvas } from "@/components/AmbientGridCanvas";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { InteractiveShell, ShellTriggerButtons } from "@/components/InteractiveShell";
 import { LiveGithubSection } from "@/components/LiveGithubSection";
 import { Navbar } from "@/components/Navbar";
 import { SkillsSection } from "@/components/SkillsSection";
@@ -34,11 +36,13 @@ export default async function HomePage() {
   return (
     <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)]">
       <Navbar />
+      <InteractiveShell />
 
       <main className="mx-auto max-w-6xl space-y-20 px-4 py-12 sm:px-6 sm:py-16">
         {/* Asymmetric Hero Split */}
-        <section className="bg-grid-subtle rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/60 p-6 sm:p-10">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <section className="relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/70 p-6 sm:p-10">
+          <AmbientGridCanvas />
+          <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="space-y-5 lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1">
                 <span className="h-2 w-2 rounded-full bg-[var(--color-success)]" aria-hidden="true" />
@@ -73,6 +77,7 @@ export default async function HomePage() {
                   <span>LinkedIn</span>
                 </a>
                 <CopyEmailButton email={PROFILE.email} compact />
+                <ShellTriggerButtons />
               </div>
             </div>
 
@@ -186,21 +191,38 @@ export default async function HomePage() {
                       {project.title}
                     </h3>
 
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                      {project.summary}
-                    </p>
+                    <dl
+                      className={`mt-4 grid gap-3 ${
+                        isLead ? "md:grid-cols-3" : "grid-cols-1"
+                      }`}
+                    >
+                      <div className="rounded-lg border border-[var(--color-border)]/80 bg-[var(--color-bg)]/60 p-3.5">
+                        <dt className="font-mono-num text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+                          Problem
+                        </dt>
+                        <dd className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                          {project.problem}
+                        </dd>
+                      </div>
 
-                    <ul className="mt-4 space-y-1.5 text-sm text-[var(--color-text)]/90">
-                      {project.highlights.map((point) => (
-                        <li key={point} className="flex items-start gap-2">
-                          <span
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"
-                            aria-hidden="true"
-                          />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
+                      <div className="rounded-lg border border-[var(--color-border)]/80 bg-[var(--color-bg)]/60 p-3.5">
+                        <dt className="font-mono-num text-[11px] font-semibold uppercase tracking-wider text-[var(--color-primary)]">
+                          Approach
+                        </dt>
+                        <dd className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                          {project.approach}
+                        </dd>
+                      </div>
+
+                      <div className="rounded-lg border border-[var(--color-border)]/80 bg-[var(--color-bg)]/60 p-3.5">
+                        <dt className="font-mono-num text-[11px] font-semibold uppercase tracking-wider text-[var(--color-accent)]">
+                          Outcome
+                        </dt>
+                        <dd className="mt-1.5 text-sm leading-relaxed text-[var(--color-text)]/90">
+                          {project.outcome}
+                        </dd>
+                      </div>
+                    </dl>
                   </div>
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border)]/70 pt-4">
