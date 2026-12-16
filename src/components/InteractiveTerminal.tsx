@@ -30,6 +30,7 @@ const QUICK_COMMANDS = [
   "experience",
   "certs",
   "github",
+  "theme",
   "contact",
   "clear",
 ];
@@ -98,7 +99,16 @@ export function InteractiveTerminal({ open, onClose }: InteractiveTerminalProps)
 
     if (lower === "help") {
       outputText =
-        "Available commands: whoami | projects | skills | experience | certs | github | contact | clear | exit";
+        "Available commands: whoami | projects | skills | experience | certs | github | theme | contact | clear | exit";
+    } else if (lower === "theme" || lower === "theme dark" || lower === "theme light") {
+      if (lower === "theme dark" || lower === "theme light") {
+        const mode = lower.endsWith("light") ? "light" : "dark";
+        window.dispatchEvent(new CustomEvent("jay-set-theme", { detail: mode }));
+        outputText = `Switched appearance to ${mode} mode.`;
+      } else {
+        window.dispatchEvent(new Event("jay-toggle-theme"));
+        outputText = "Toggled Light / Dark appearance.";
+      }
     } else if (lower === "whoami") {
       outputText = [
         `${PROFILE.fullName} — ${PROFILE.headline}`,
@@ -177,12 +187,12 @@ export function InteractiveTerminal({ open, onClose }: InteractiveTerminalProps)
       onClick={onClose}
     >
       <div
-        className="flex h-[75vh] max-h-[540px] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[#090d16] shadow-2xl"
+        className="flex h-[75vh] max-h-[540px] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface-inset)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5">
           <div className="flex items-center gap-2">
-            <Terminal className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
+            <Terminal className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
             <span className="font-mono-num text-xs font-semibold text-[var(--color-text)]">
               jay-bobade@portfolio ~ interactive-shell
             </span>
@@ -191,7 +201,7 @@ export function InteractiveTerminal({ open, onClose }: InteractiveTerminalProps)
             type="button"
             onClick={onClose}
             aria-label="Close interactive terminal"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-[var(--color-text-muted)] hover:bg-[var(--color-bg)] hover:text-[var(--color-text)]"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-[var(--color-text-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-text)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -203,7 +213,7 @@ export function InteractiveTerminal({ open, onClose }: InteractiveTerminalProps)
               key={q}
               type="button"
               onClick={() => void runCommand(q)}
-              className="font-mono-num cursor-pointer rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-0.5 text-[11px] text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-text)]"
+              className="font-mono-num cursor-pointer rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-0.5 text-[11px] text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-text)]"
             >
               {q}
             </button>
@@ -215,7 +225,9 @@ export function InteractiveTerminal({ open, onClose }: InteractiveTerminalProps)
             <pre
               key={line.id}
               className={`whitespace-pre-wrap break-words font-mono ${
-                line.kind === "input" ? "text-[var(--color-accent)]" : "text-slate-200"
+                line.kind === "input"
+                  ? "text-[var(--color-accent)]"
+                  : "text-[var(--color-text)]"
               }`}
             >
               {line.text}

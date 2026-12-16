@@ -5,6 +5,7 @@ import {
   Copy,
   RefreshCw,
   Search,
+  SunMoon,
   Terminal,
   X,
 } from "lucide-react";
@@ -75,6 +76,16 @@ export function CommandPalette({
         hint: "#contact",
         group: "Navigate",
         run: () => jump("contact"),
+      },
+      {
+        id: "act-theme",
+        label: "Toggle Light / Dark Theme",
+        hint: "Appearance",
+        group: "Actions",
+        run: () => {
+          window.dispatchEvent(new Event("jay-toggle-theme"));
+          onClose();
+        },
       },
       {
         id: "act-terminal",
@@ -236,13 +247,15 @@ export function CommandPalette({
                     onMouseEnter={() => setActiveIndex(idx)}
                     className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
                       selected
-                        ? "bg-[var(--color-primary-strong)] text-white"
-                        : "text-[var(--color-text)] hover:bg-[var(--color-bg)]"
+                        ? "bg-[var(--color-primary-strong)] text-[var(--color-on-primary)]"
+                        : "text-[var(--color-text)] hover:bg-[var(--color-surface-elevated)]"
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
                       {item.id === "act-terminal" ? (
                         <Terminal className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      ) : item.id === "act-theme" ? (
+                        <SunMoon className="h-4 w-4 shrink-0" aria-hidden="true" />
                       ) : item.id === "act-sync" ? (
                         <RefreshCw className="h-4 w-4 shrink-0" aria-hidden="true" />
                       ) : item.id === "act-copy-email" ? (
@@ -254,7 +267,7 @@ export function CommandPalette({
                     </span>
                     <span
                       className={`font-mono-num text-xs ${
-                        selected ? "text-blue-100" : "text-[var(--color-text-muted)]"
+                        selected ? "text-emerald-100" : "text-[var(--color-text-muted)]"
                       }`}
                     >
                       {item.hint}

@@ -35,7 +35,7 @@ export function CopyEmailButton({ email, compact = false }: CopyEmailButtonProps
         </>
       ) : (
         <>
-          <Copy className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
+          <Copy className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
           <span>{compact ? "Copy Email" : email}</span>
         </>
       )}

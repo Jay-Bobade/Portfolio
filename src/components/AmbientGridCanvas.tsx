@@ -72,9 +72,13 @@ export function AmbientGridCanvas() {
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 130) {
-            const alpha = (1 - dist / 130) * 0.16;
-            ctx.strokeStyle = `rgba(59, 130, 246, ${alpha.toFixed(3)})`;
+          if (dist < 135) {
+            const isLight =
+              document.documentElement.getAttribute("data-theme") === "light";
+            const alpha = (1 - dist / 135) * (isLight ? 0.14 : 0.19);
+            ctx.strokeStyle = isLight
+              ? `rgba(4, 120, 87, ${alpha.toFixed(3)})`
+              : `rgba(16, 185, 129, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -83,9 +87,15 @@ export function AmbientGridCanvas() {
           }
         }
 
+        const isLight =
+          document.documentElement.getAttribute("data-theme") === "light";
         ctx.fillStyle = a.accent
-          ? "rgba(245, 158, 11, 0.55)"
-          : "rgba(59, 130, 246, 0.55)";
+          ? isLight
+            ? "rgba(14, 116, 144, 0.55)"
+            : "rgba(34, 211, 238, 0.65)"
+          : isLight
+            ? "rgba(4, 120, 87, 0.5)"
+            : "rgba(16, 185, 129, 0.6)";
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
         ctx.fill();
