@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   ArrowUpRight,
   Briefcase,
@@ -100,26 +101,39 @@ export default async function HomePage() {
                 </span>
               </div>
 
-              <dl className="mt-4 space-y-2.5 text-sm">
-                <div className="flex items-start justify-between gap-4">
-                  <dt className="text-[var(--color-text-muted)]">Current Role</dt>
-                  <dd className="text-right font-medium text-[var(--color-text)]">
-                    Bud Ecosystem (AI Agent Intern)
-                  </dd>
+              <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
+                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-[var(--color-primary)]/45 bg-[var(--color-surface-inset)] ring-2 ring-[var(--color-primary)]/15">
+                  <Image
+                    src="/profile.jpg"
+                    alt="Jay Bobade"
+                    fill
+                    sizes="96px"
+                    priority
+                    className="scale-110 object-cover object-[54%_20%]"
+                  />
                 </div>
-                <div className="flex items-start justify-between gap-4">
-                  <dt className="text-[var(--color-text-muted)]">Base / Target</dt>
-                  <dd className="text-right font-medium text-[var(--color-text)]">
-                    Kolhapur -&gt; Pune (Full-Time)
-                  </dd>
-                </div>
-                <div className="flex items-start justify-between gap-4">
-                  <dt className="text-[var(--color-text-muted)]">Degree CGPA</dt>
-                  <dd className="font-mono-num text-right font-medium text-[var(--color-text)]">
-                    {PROFILE.education.cgpa}
-                  </dd>
-                </div>
-              </dl>
+
+                <dl className="flex-1 space-y-2 text-sm">
+                  <div className="flex items-start justify-between gap-3">
+                    <dt className="text-[var(--color-text-muted)]">Current Role</dt>
+                    <dd className="text-right font-medium text-[var(--color-text)]">
+                      Bud Ecosystem (AI Intern)
+                    </dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-3">
+                    <dt className="text-[var(--color-text-muted)]">Base / Target</dt>
+                    <dd className="text-right font-medium text-[var(--color-text)]">
+                      Kolhapur -&gt; Pune
+                    </dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-3">
+                    <dt className="text-[var(--color-text-muted)]">Degree CGPA</dt>
+                    <dd className="font-mono-num text-right font-medium text-[var(--color-text)]">
+                      {PROFILE.education.cgpa}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
             </div>
 
             <div className="bento-card flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">

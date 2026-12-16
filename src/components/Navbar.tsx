@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowUpRight, Command, Terminal } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { PROFILE } from "@/data/profile";
@@ -20,8 +21,15 @@ export function Navbar() {
           href="#"
           className="inline-flex min-h-[44px] items-center gap-3 text-sm font-semibold tracking-tight text-[var(--color-text)] transition-colors hover:text-[var(--color-primary)]"
         >
-          <span className="font-mono-num inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-xs font-bold text-[var(--color-primary)]">
-            JB
+          <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[var(--color-primary)]/50 bg-[var(--color-surface)]">
+            <Image
+              src="/profile.jpg"
+              alt="Jay Bobade portrait"
+              width={36}
+              height={36}
+              priority
+              className="h-full w-full scale-110 object-cover object-[54%_20%]"
+            />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="font-display text-sm font-bold tracking-tight text-[var(--color-text)]">
